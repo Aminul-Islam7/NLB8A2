@@ -4,7 +4,6 @@ import env from '../config/env';
 export const pool = new Pool({
 	connectionString: env.database_url,
 });
-// console.log(pool);
 
 export const initDB = async () => {
 	await pool.query(`--sql
@@ -30,12 +29,12 @@ export const initDB = async () => {
 			category VARCHAR(100) NOT NULL,
 			date TIMESTAMPTZ NOT NULL,
 			location VARCHAR(255) NOT NULL,
-			price NUMERIC(10, 2) NOT NULL CHECK (price >= 0)
+			price NUMERIC(10, 2) NOT NULL CHECK (price >= 0),
 			
 			total_seats INTEGER NOT NULL CHECK (total_seats > 0),
-			available_seats INTEGER NOT NULL CHECK (available_seats >= 0 AND available_seats <= total_seats)
+			available_seats INTEGER NOT NULL CHECK (available_seats >= 0 AND available_seats <= total_seats),
 
-			organizer_id INTEGER NOT NULL REFERENCES users(id)
+			organizer_id INTEGER NOT NULL REFERENCES users(id),
 			
 			created_at TIMESTAMPTZ DEFAULT NOW(),
 			updated_at TIMESTAMPTZ DEFAULT NOW()
@@ -46,13 +45,13 @@ export const initDB = async () => {
 		CREATE TABLE IF NOT EXISTS bookings (
 			id SERIAL PRIMARY KEY,
 
-			event_id INTEGER NOT NULL REFERENCES events(id),
+			event_id INTEGER NOT NULL REFERENCES events(id) ON DELETE CASCADE,
 			attendee_id INTEGER NOT NULL REFERENCES users(id),
 
 			tickets_booked INTEGER NOT NULL CHECK (tickets_booked > 0),
-			total_price NUMERIC(10, 2) NOT NULL CHECK (total_price >= 0)
+			total_price NUMERIC(10, 2) NOT NULL CHECK (total_price >= 0),
 
-			status VARCHAR(20) NOT NULL DEFAULT 'confirmed' CHECK (status IN ('confirmed', 'cancelled'))
+			status VARCHAR(20) NOT NULL DEFAULT 'confirmed' CHECK (status IN ('confirmed', 'cancelled')),
 			
 			created_at TIMESTAMPTZ DEFAULT NOW(),
 			updated_at TIMESTAMPTZ DEFAULT NOW()
