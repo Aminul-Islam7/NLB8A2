@@ -3,6 +3,7 @@ import express, { type Application, type Request, type Response } from 'express'
 import { sendResponse } from './utils/sendResponse';
 import notFound from './middleware/notFound.middleware';
 import globalErrorHandler from './middleware/error.middleware';
+import authRouter from './modules/auth/auth.route';
 
 const app: Application = express();
 
@@ -15,6 +16,8 @@ app.get('/', (req: Request, res: Response) => {
 		message: 'Root',
 	});
 });
+
+app.use('/api/v1/auth', authRouter);
 
 app.use(notFound);
 app.use(globalErrorHandler);
