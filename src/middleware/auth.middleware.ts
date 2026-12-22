@@ -1,9 +1,9 @@
+import type { JwtPayload, UserRole } from '../types';
 import type { NextFunction, Request, Response } from 'express';
 
 import { AppError } from '../errors/AppError';
-import type { UserRole } from '../types';
 import env from '../config/env';
-import jwt, { type JwtPayload } from 'jsonwebtoken';
+import jwt from 'jsonwebtoken';
 
 const auth = (...allowedRoles: UserRole[]) => {
 	return async (req: Request, _res: Response, next: NextFunction) => {
