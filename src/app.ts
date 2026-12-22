@@ -1,0 +1,22 @@
+import cors from 'cors';
+import express, { type Application, type Request, type Response } from 'express';
+import { sendResponse } from './utils/sendResponse';
+import notFound from './middleware/notFound.middleware';
+import globalErrorHandler from './middleware/error.middleware';
+
+const app: Application = express();
+
+app.use(cors());
+app.use(express.json());
+
+app.get('/', (req: Request, res: Response) => {
+	sendResponse(res, {
+		statusCode: 200,
+		message: 'Root',
+	});
+});
+
+app.use(notFound);
+app.use(globalErrorHandler);
+
+export default app;

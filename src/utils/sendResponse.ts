@@ -3,7 +3,7 @@ import type { Response } from 'express';
 type TResponse<T> = {
 	statusCode: number;
 	message: string;
-	data: T;
+	data?: T;
 };
 
 export const sendResponse = <T>(res: Response, { statusCode, message, data }: TResponse<T>) => {
