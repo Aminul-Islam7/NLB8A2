@@ -8,7 +8,7 @@ type ValidationSchemas = {
 	query?: z.ZodType;
 };
 
-export const validate = (schemas: ValidationSchemas) => {
+const validate = (schemas: ValidationSchemas) => {
 	return (req: Request, _res: Response, next: NextFunction) => {
 		if (schemas.body) req.body = schemas.body.parse(req.body);
 		if (schemas.params) schemas.params.parse(req.params);
@@ -16,3 +16,5 @@ export const validate = (schemas: ValidationSchemas) => {
 		next();
 	};
 };
+
+export default validate;

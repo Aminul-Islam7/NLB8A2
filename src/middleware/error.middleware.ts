@@ -3,7 +3,7 @@ import type { NextFunction, Request, Response } from 'express';
 import { AppError } from '../errors/AppError.js';
 import { ZodError } from 'zod';
 
-export const globalErrorHandler = (err: unknown, _req: Request, res: Response, _next: NextFunction) => {
+const globalErrorHandler = (err: unknown, _req: Request, res: Response, _next: NextFunction) => {
 	if (err instanceof AppError) {
 		res.status(err.statusCode).json({
 			success: false,
@@ -29,3 +29,5 @@ export const globalErrorHandler = (err: unknown, _req: Request, res: Response, _
 		message: 'Internal Server Error',
 	});
 };
+
+export default globalErrorHandler;
