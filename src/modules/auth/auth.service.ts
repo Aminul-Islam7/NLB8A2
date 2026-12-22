@@ -3,10 +3,19 @@ import type { LoginPayload, SignupPayload } from './auth.validation';
 import { AppError } from '../../errors/AppError';
 import bcrypt from 'bcrypt';
 import env from '../../config/env';
-import jwt, { type Secret, type SignOptions } from 'jsonwebtoken';
+import jwt, { type SignOptions } from 'jsonwebtoken';
 import { pool } from '../../db';
 
 const insertUserIntoDb = async ({ name, email, password, role }: SignupPayload) => {
+	const existingUser = await pool.query(
+		`--sql
+		SELECT id FROM users WHERE email=$1
+	`,
+		[email],
+	);
+
+	if (existingUser.rows.length) throw new AppError(409, 'Email already registered');
+
 	const hashedPassword = await bcrypt.hash(password, 10);
 
 	const result = await pool.query(
