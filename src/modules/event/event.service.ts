@@ -90,7 +90,7 @@ const updateEventInDb = async (eventId: number, userId: number, payload: UpdateE
 	}
 
 	const updates: Record<string, unknown> = { ...payload };
-	if (availableSeats) {
+	if (availableSeats !== undefined) {
 		updates.available_seats = availableSeats;
 	}
 
@@ -98,7 +98,7 @@ const updateEventInDb = async (eventId: number, userId: number, payload: UpdateE
 	const values: unknown[] = [];
 
 	for (const [key, value] of Object.entries(updates)) {
-		if (value) {
+		if (value !== undefined) {
 			values.push(value);
 			fields.push(`${key} = $${values.length}`);
 		}
@@ -120,9 +120,12 @@ const updateEventInDb = async (eventId: number, userId: number, payload: UpdateE
 };
 
 const deleteEventFromDb = async (eventId: number, userId: number) => {
-	const event = await pool.query(`--sql
-		SELECT id, organizer_id, FROM events WHERE id = $1
-	`);
+	const event = await pool.query(
+		`--sql
+		SELECT id, organizer_id FROM events WHERE id = $1
+	`,
+		[eventId],
+	);
 
 	if (!event.rows.length) throw new AppError(404, 'Event not found');
 	if (event.rows[0].organizer_id !== userId) throw new AppError(403, 'Forbidden');
@@ -136,7 +139,7 @@ const deleteEventFromDb = async (eventId: number, userId: number) => {
 		[eventId],
 	);
 
-	if (bookings.rows[0].length) throw new AppError(400, 'Cannot delete event with confirmed bookings');
+	if (bookings.rows.length) throw new AppError(400, 'Cannot delete event with confirmed bookings');
 
 	const result = await pool.query(
 		`--sql
