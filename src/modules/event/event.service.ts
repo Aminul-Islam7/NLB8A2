@@ -141,7 +141,7 @@ const deleteEventFromDb = async (eventId: number, userId: number) => {
 
 	if (bookings.rows.length) throw new AppError(400, 'Cannot delete event with confirmed bookings');
 
-	const result = await pool.query(
+	await pool.query(
 		`--sql
 		DELETE FROM events
 		WHERE id = $1

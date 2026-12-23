@@ -7,7 +7,7 @@ export const createEventSchema = z.object({
 	date: z.string().refine(val => !Number.isNaN(Date.parse(val)), 'Invalid date'),
 	location: z.string().trim().min(1, 'Location is required'),
 	total_seats: z.number().int().positive('Total number of seats must be greater than 0'),
-	price: z.number().min(0, 'Price must be 0 or greater '),
+	price: z.number().min(0, 'Price must be 0 or greater'),
 });
 
 export const eventIdParamSchema = z.object({ id: z.coerce.number().int().positive('Invalid event ID') });
