@@ -146,3 +146,5 @@ const deleteEventFromDb = async (eventId: number, userId: number) => {
 		[eventId],
 	);
 };
+
+export const eventService = { insertEventIntoDb, getEventsFromDb, getEventFromDbById, updateEventInDb, deleteEventFromDb };
