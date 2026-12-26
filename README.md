@@ -5,7 +5,7 @@ Event & ticket booking backend built with Express 5, TypeScript, and PostgreSQL 
 ## Links
 
 - **Live Deployment:** https://eventhive-nlb8a2-aminul.vercel.app
-- **Interview Video:**
+- **Interview Video:** https://drive.google.com/file/d/1tXy3pERlKmqjWTe-aJul3SEUkxWVkfua/view?usp=sharing
 
 ## Tech Stack
 
